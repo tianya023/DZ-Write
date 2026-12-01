@@ -2,7 +2,7 @@
 
 把一个题目、一段生活素材或一篇草稿写成中文散文、人物小品、叙事短文或文化随笔。比如，同样写父亲修伞，你可以让它写一篇虚构的人物小品，也可以只把你亲历的三件事理顺，保留家里人说话的味道。
 
-**仓库名是 DZ-Write，在 Codex 里输入 `$dz-whiter`。** 技能菜单中的显示名是 `DZ-Whiter`。三种拼写对应同一个项目。
+**在 Codex 中用 `$DZ-Write` 调用。**
 
 ## 第一次使用
 
@@ -10,7 +10,7 @@
 
 ```sh
 mkdir -p ~/.codex/skills
-git clone https://github.com/tianya023/DZ-Write.git ~/.codex/skills/dz-whiter
+git clone https://github.com/tianya023/DZ-Write.git ~/.codex/skills/DZ-Write
 ```
 
 Windows 用户可在 PowerShell 中运行：
@@ -18,14 +18,14 @@ Windows 用户可在 PowerShell 中运行：
 ```powershell
 $skillsDir = Join-Path $HOME '.codex/skills'
 New-Item -ItemType Directory -Force $skillsDir | Out-Null
-git clone https://github.com/tianya023/DZ-Write.git (Join-Path $skillsDir 'dz-whiter')
+git clone https://github.com/tianya023/DZ-Write.git (Join-Path $skillsDir 'DZ-Write')
 ```
 
-也可以点击仓库上方的 **Code → Download ZIP**。解压后把含有 `SKILL.md` 的那一层文件夹改名为 `dz-whiter`，放入 Codex 用户技能目录，连同里面的 `agents` 和 `references` 一起保留。
+也可以点击仓库上方的 **Code → Download ZIP**。解压后把含有 `SKILL.md` 的那一层文件夹改名为 `DZ-Write`，放入 Codex 用户技能目录，连同里面的 `agents` 和 `references` 一起保留。
 
 **2. 新开一个 Codex 对话，试写第一篇。** 可以整句复制：
 
-> 用 $dz-whiter 写一篇约 600 字的中文散文，题目自拟。写一位每天收摊前都给最后一把葱称重的摊主。允许虚构，用第一人称，语气轻松，只给标题和正文。
+> 用 $DZ-Write 写一篇约 600 字的中文散文，题目自拟。写一位每天收摊前都给最后一把葱称重的摊主。允许虚构，用第一人称，语气轻松，只给标题和正文。
 
 **3. 在同一对话里改第二稿。** 指出你想动的段落和想保留的细节，比只说“更生动一点”更容易得到合意的稿子。
 
@@ -45,7 +45,9 @@ git clone https://github.com/tianya023/DZ-Write.git (Join-Path $skillsDir 'dz-wh
 
 ## 安装后常见问题
 
-- **输入名称时找不到技能。** 检查实际入口是否为 `~/.codex/skills/dz-whiter/SKILL.md`，尤其留意 ZIP 解压时多套了一层目录。使用调用名 `$dz-whiter`，然后新开对话。
-- **安装时提示目标目录已存在。** 如果之前通过 Git 克隆安装，可用 `git -C ~/.codex/skills/dz-whiter remote -v` 核对来源，确认是本仓库后运行 `git -C ~/.codex/skills/dz-whiter pull --ff-only` 更新。手动安装的副本如有个人修改，请先备份再更新。
+- **已安装旧版。** 用 Git 安装的用户可在原安装目录运行 `git pull --ff-only`，并在目标目录尚不存在时将文件夹更名为 `DZ-Write`。新开对话后使用 `$DZ-Write`。
+- **导入工具提示名称必须小写。** 本项目保留 `DZ-Write` 的精确大小写。本机 Codex 已验证可发现该名称，严格要求全小写的校验器会提示命名错误。
+- **输入名称时找不到技能。** 检查实际入口是否为 `~/.codex/skills/DZ-Write/SKILL.md`，尤其留意 ZIP 解压时多套了一层目录。使用调用名 `$DZ-Write`，然后新开对话。
+- **安装时提示目标目录已存在。** 如果之前通过 Git 克隆安装，可用 `git -C ~/.codex/skills/DZ-Write remote -v` 核对来源，确认是本仓库后运行 `git -C ~/.codex/skills/DZ-Write pull --ff-only` 更新。手动安装的副本如有个人修改，请先备份再更新。
 - **需要上传《读者》PDF 吗？** 日常写作只需题目、素材或草稿。仓库已经包含提炼出的写作手法，原始刊物无需随技能安装。
 - **想了解它如何处理纪实素材？** 技能会保留已提供的事实和叙述立场。可以明确指定哪些句子要原样留下、哪些细节记不清。完整规则见[技能说明](SKILL.md)。
